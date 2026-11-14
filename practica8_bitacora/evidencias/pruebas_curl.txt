@@ -1,0 +1,270 @@
+
+### Raíz
+$ curl http://localhost:8001/
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:31 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 229
+
+{"servicio": "Bitácora de incidencias", "rutas": ["GET /incidencias", "GET /incidencias/<id>", "POST /incidencias", "PUT /incidencias/<id>", "PATCH /incidencias/<id>", "DELETE /incidencias/<id>", "GET /logs", "GET /contadores"]}
+
+### POST alerta (201)
+$ curl -X POST http://localhost:8001/incidencias -H 'Content-Type: application/json' -d '{"tipo": "alerta", "descripcion": "Intento de acceso no autorizado"}'
+HTTP/1.0 201 Created
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:31 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 129
+
+{"id": 1, "tipo": "alerta", "descripcion": "Intento de acceso no autorizado", "estado": "abierta", "hora": "2026-11-14 05:05:31"}
+
+### POST vulnerabilidad (201)
+$ curl -X POST http://localhost:8001/incidencias -H 'Content-Type: application/json' -d '{"tipo": "vulnerabilidad", "descripcion": "SSH con contrasena debil"}'
+HTTP/1.0 201 Created
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:31 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 130
+
+{"id": 2, "tipo": "vulnerabilidad", "descripcion": "SSH con contrasena debil", "estado": "abierta", "hora": "2026-11-14 05:05:31"}
+
+### POST incidente (201)
+$ curl -X POST http://localhost:8001/incidencias -H 'Content-Type: application/json' -d '{"tipo": "incidente", "descripcion": "Equipo con malware"}'
+HTTP/1.0 201 Created
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 119
+
+{"id": 3, "tipo": "incidente", "descripcion": "Equipo con malware", "estado": "abierta", "hora": "2026-11-14 05:05:31"}
+
+### GET todas
+$ curl http://localhost:8001/incidencias
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 384
+
+[{"id": 1, "tipo": "alerta", "descripcion": "Intento de acceso no autorizado", "estado": "abierta", "hora": "2026-11-14 05:05:31"}, {"id": 2, "tipo": "vulnerabilidad", "descripcion": "SSH con contrasena debil", "estado": "abierta", "hora": "2026-11-14 05:05:31"}, {"id": 3, "tipo": "incidente", "descripcion": "Equipo con malware", "estado": "abierta", "hora": "2026-11-14 05:05:31"}]
+
+### GET una (id 1)
+$ curl http://localhost:8001/incidencias/1
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 129
+
+{"id": 1, "tipo": "alerta", "descripcion": "Intento de acceso no autorizado", "estado": "abierta", "hora": "2026-11-14 05:05:31"}
+
+### GET inexistente (404)
+$ curl http://localhost:8001/incidencias/99
+HTTP/1.0 404 Not Found
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 40
+
+{"error": "incidencia 99 no encontrada"}
+
+### GET id no entero (400)
+$ curl http://localhost:8001/incidencias/abc
+HTTP/1.0 400 Bad Request
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 31
+
+{"error": "id debe ser entero"}
+
+### POST no es JSON (400)
+$ curl -X POST http://localhost:8001/incidencias -d 'esto no es json'
+HTTP/1.0 400 Bad Request
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 44
+
+{"error": "el cuerpo debe ser JSON válido"}
+
+### POST faltan campos (400)
+$ curl -X POST http://localhost:8001/incidencias -H 'Content-Type: application/json' -d '{"tipo": "alerta"}'
+HTTP/1.0 400 Bad Request
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 39
+
+{"error": "faltan campos: descripcion"}
+
+### Ej.1 POST estado inválido (400)
+$ curl -X POST http://localhost:8001/incidencias -H 'Content-Type: application/json' -d '{"tipo": "alerta", "descripcion": "x", "estado": "cerrada"}'
+HTTP/1.0 400 Bad Request
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 78
+
+{"error": "estado inválido; valores válidos: abierta, en_proceso, resuelta"}
+
+### PATCH estado resuelta (200)
+$ curl -X PATCH http://localhost:8001/incidencias/1 -H 'Content-Type: application/json' -d '{"estado": "resuelta"}'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 130
+
+{"id": 1, "tipo": "alerta", "descripcion": "Intento de acceso no autorizado", "estado": "resuelta", "hora": "2026-11-14 05:05:31"}
+
+### PATCH estado en_proceso (200)
+$ curl -X PATCH http://localhost:8001/incidencias/3 -H 'Content-Type: application/json' -d '{"estado": "en_proceso"}'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 122
+
+{"id": 3, "tipo": "incidente", "descripcion": "Equipo con malware", "estado": "en_proceso", "hora": "2026-11-14 05:05:31"}
+
+### Ej.1 PATCH estado inválido (400)
+$ curl -X PATCH http://localhost:8001/incidencias/1 -H 'Content-Type: application/json' -d '{"estado": "cerrada"}'
+HTTP/1.0 400 Bad Request
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 78
+
+{"error": "estado inválido; valores válidos: abierta, en_proceso, resuelta"}
+
+### PATCH inexistente (404)
+$ curl -X PATCH http://localhost:8001/incidencias/99 -H 'Content-Type: application/json' -d '{"estado": "resuelta"}'
+HTTP/1.0 404 Not Found
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 40
+
+{"error": "incidencia 99 no encontrada"}
+
+### Ej.4 PUT reemplazo (200)
+$ curl -X PUT http://localhost:8001/incidencias/2 -H 'Content-Type: application/json' -d '{"tipo": "incidente", "descripcion": "Servidor SSH comprometido"}'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 126
+
+{"id": 2, "tipo": "incidente", "descripcion": "Servidor SSH comprometido", "estado": "abierta", "hora": "2026-11-14 05:05:32"}
+
+### Ej.4 PUT faltan campos (400)
+$ curl -X PUT http://localhost:8001/incidencias/2 -H 'Content-Type: application/json' -d '{"tipo": "alerta"}'
+HTTP/1.0 400 Bad Request
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 39
+
+{"error": "faltan campos: descripcion"}
+
+### Ej.4 PUT inexistente (404)
+$ curl -X PUT http://localhost:8001/incidencias/99 -H 'Content-Type: application/json' -d '{"tipo": "alerta", "descripcion": "x"}'
+HTTP/1.0 404 Not Found
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 40
+
+{"error": "incidencia 99 no encontrada"}
+
+### Ej.5 filtro tipo
+$ curl 'http://localhost:8001/incidencias?tipo=incidente'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 252
+
+[{"id": 2, "tipo": "incidente", "descripcion": "Servidor SSH comprometido", "estado": "abierta", "hora": "2026-11-14 05:05:32"}, {"id": 3, "tipo": "incidente", "descripcion": "Equipo con malware", "estado": "en_proceso", "hora": "2026-11-14 05:05:31"}]
+
+### Ej.5 filtro estado
+$ curl 'http://localhost:8001/incidencias?estado=resuelta'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 132
+
+[{"id": 1, "tipo": "alerta", "descripcion": "Intento de acceso no autorizado", "estado": "resuelta", "hora": "2026-11-14 05:05:31"}]
+
+### Ej.5 tipo + estado (hay resultado)
+$ curl 'http://localhost:8001/incidencias?tipo=incidente&estado=en_proceso'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 124
+
+[{"id": 3, "tipo": "incidente", "descripcion": "Equipo con malware", "estado": "en_proceso", "hora": "2026-11-14 05:05:31"}]
+
+### Ej.5 tipo + estado (sin resultado)
+$ curl 'http://localhost:8001/incidencias?tipo=alerta&estado=abierta'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 2
+
+[]
+
+### HEAD /incidencias
+$ curl -I http://localhost:8001/incidencias
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 0
+
+
+
+### DELETE (204, sin cuerpo)
+$ curl -X DELETE http://localhost:8001/incidencias/1
+HTTP/1.0 204 No Content
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 0
+
+
+
+### DELETE otra vez (404)
+$ curl -X DELETE http://localhost:8001/incidencias/1
+HTTP/1.0 404 Not Found
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 39
+
+{"error": "incidencia 1 no encontrada"}
+
+### Contadores
+$ curl http://localhost:8001/contadores
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 234
+
+{"peticiones_totales": 25, "por_metodo": {"GET": 9, "POST": 6, "PUT": 3, "PATCH": 4, "DELETE": 2, "HEAD": 1}, "por_familia": {"2xx": 15, "4xx": 10, "5xx": 0}, "incidencias_por_tipo": {"alerta": 1, "vulnerabilidad": 1, "incidente": 1}}
+
+### Logs
+$ curl http://localhost:8001/logs
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:32 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 2157
+
+[{"hora": "05:05:31", "metodo": "GET", "ruta": "/", "codigo": 200}, {"hora": "05:05:31", "metodo": "POST", "ruta": "/incidencias", "codigo": 201}, {"hora": "05:05:31", "metodo": "POST", "ruta": "/incidencias", "codigo": 201}, {"hora": "05:05:31", "metodo": "POST", "ruta": "/incidencias", "codigo": 201}, {"hora": "05:05:32", "metodo": "GET", "ruta": "/incidencias", "codigo": 200}, {"hora": "05:05:32", "metodo": "GET", "ruta": "/incidencias/1", "codigo": 200}, {"hora": "05:05:32", "metodo": "GET", "ruta": "/incidencias/99", "codigo": 404}, {"hora": "05:05:32", "metodo": "GET", "ruta": "/incidencias/abc", "codigo": 400}, {"hora": "05:05:32", "metodo": "POST", "ruta": "/incidencias", "codigo": 400}, {"hora": "05:05:32", "metodo": "POST", "ruta": "/incidencias", "codigo": 400}, {"hora": "05:05:32", "metodo": "POST", "ruta": "/incidencias", "codigo": 400}, {"hora": "05:05:32", "metodo": "PATCH", "ruta": "/incidencias/1", "codigo": 200}, {"hora": "05:05:32", "metodo": "PATCH", "ruta": "/incidencias/3", "codigo": 200}, {"hora": "05:05:32", "metodo": "PATCH", "ruta": "/incidencias/1", "codigo": 400}, {"hora": "05:05:32", "metodo": "PATCH", "ruta": "/incidencias/99", "codigo": 404}, {"hora": "05:05:32", "metodo": "PUT", "ruta": "/incidencias/2", "codigo": 200}, {"hora": "05:05:32", "metodo": "PUT", "ruta": "/incidencias/2", "codigo": 400}, {"hora": "05:05:32", "metodo": "PUT", "ruta": "/incidencias/99", "codigo": 404}, {"hora": "05:05:32", "metodo": "GET", "ruta": "/incidencias?tipo=incidente", "codigo": 200}, {"hora": "05:05:32", "metodo": "GET", "ruta": "/incidencias?estado=resuelta", "codigo": 200}, {"hora": "05:05:32", "metodo": "GET", "ruta": "/incidencias?tipo=incidente&estado=en_proceso", "codigo": 200}, {"hora": "05:05:32", "metodo": "GET", "ruta": "/incidencias?tipo=alerta&estado=abierta", "codigo": 200}, {"hora": "05:05:32", "metodo": "HEAD", "ruta": "/incidencias", "codigo": 200}, {"hora": "05:05:32", "metodo": "DELETE", "ruta": "/incidencias/1", "codigo": 204}, {"hora": "05:05:32", "metodo": "DELETE", "ruta": "/incidencias/1", "codigo": 404}, {"hora": "05:05:32", "metodo": "GET", "ruta": "/contadores", "codigo": 200}]

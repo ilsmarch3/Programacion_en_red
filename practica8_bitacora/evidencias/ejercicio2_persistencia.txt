@@ -1,0 +1,34 @@
+### 1. Servidor limpio: creo dos incidencias
+{"id": 1, "tipo": "alerta", "descripcion": "Primera", "estado": "abierta", "hora": "2026-11-14 05:05:08"}
+{"id": 2, "tipo": "vulnerabilidad", "descripcion": "Segunda", "estado": "abierta", "hora": "2026-11-14 05:05:08"}
+
+### 2. Contenido de incidencias.json
+[
+  {
+    "id": 1,
+    "tipo": "alerta",
+    "descripcion": "Primera",
+    "estado": "abierta",
+    "hora": "2026-11-14 05:05:08"
+  },
+  {
+    "id": 2,
+    "tipo": "vulnerabilidad",
+    "descripcion": "Segunda",
+    "estado": "abierta",
+    "hora": "2026-11-14 05:05:08"
+  }
+]
+### 3. Contadores antes de detener
+{"peticiones_totales": 2, "por_metodo": {"GET": 0, "POST": 2, "PUT": 0, "PATCH": 0, "DELETE": 0, "HEAD": 0}, "por_familia": {"2xx": 2, "4xx": 0, "5xx": 0}, "incidencias_por_tipo": {"alerta": 1, "vulnerabilidad": 1, "incidente": 0}}
+
+### 4. Servidor detenido (Ctrl+C) y vuelto a arrancar
+GET /incidencias (siguen ahí):
+[{"id": 1, "tipo": "alerta", "descripcion": "Primera", "estado": "abierta", "hora": "2026-11-14 05:05:08"}, {"id": 2, "tipo": "vulnerabilidad", "descripcion": "Segunda", "estado": "abierta", "hora": "2026-11-14 05:05:08"}]
+
+POST nueva (el id debe continuar en 3):
+{"id": 3, "tipo": "incidente", "descripcion": "Tercera", "estado": "abierta", "hora": "2026-11-14 05:05:09"}
+
+### 5. Contadores y logs tras el reinicio (empezaron en cero)
+{"peticiones_totales": 2, "por_metodo": {"GET": 1, "POST": 1, "PUT": 0, "PATCH": 0, "DELETE": 0, "HEAD": 0}, "por_familia": {"2xx": 2, "4xx": 0, "5xx": 0}, "incidencias_por_tipo": {"alerta": 0, "vulnerabilidad": 0, "incidente": 1}}
+[{"hora": "05:05:09", "metodo": "GET", "ruta": "/incidencias", "codigo": 200}, {"hora": "05:05:09", "metodo": "POST", "ruta": "/incidencias", "codigo": 201}, {"hora": "05:05:09", "metodo": "GET", "ruta": "/contadores", "codigo": 200}]

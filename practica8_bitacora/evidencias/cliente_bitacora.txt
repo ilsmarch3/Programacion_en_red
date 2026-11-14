@@ -1,0 +1,41 @@
+
+=== Crear (POST) ===
+POST /incidencias -> 201  {'id': 1, 'tipo': 'alerta', 'descripcion': 'Escaneo de puertos', 'estado': 'abierta', 'hora': '2026-11-14 05:05:19'}
+ids creados: 1 2 3
+
+=== Consultar (GET) ===
+GET /incidencias -> 200  [{'id': 1, 'tipo': 'alerta', 'descripcion': 'Escaneo de puertos', 'estado': 'abierta', 'hora': '2026-11-14 05:05:19'}, {'id': 2, 'tipo': 'vulnerabilidad', 'descripcion': 'SSH con contrasena debil', 'estado': 'abierta', 'hora': '2026-11-14 05:05:19'}, {'id': 3, 'tipo': 'alerta', 'descripcion': 'Intento de acceso no autorizado', 'estado': 'abierta', 'hora': '2026-11-14 05:05:19'}]
+GET /incidencias/1 -> 200  {'id': 1, 'tipo': 'alerta', 'descripcion': 'Escaneo de puertos', 'estado': 'abierta', 'hora': '2026-11-14 05:05:19'}
+GET /incidencias?tipo=alerta -> 200  [{'id': 1, 'tipo': 'alerta', 'descripcion': 'Escaneo de puertos', 'estado': 'abierta', 'hora': '2026-11-14 05:05:19'}, {'id': 3, 'tipo': 'alerta', 'descripcion': 'Intento de acceso no autorizado', 'estado': 'abierta', 'hora': '2026-11-14 05:05:19'}]
+
+=== Modificar (PATCH) y filtros combinados ===
+PATCH /incidencias/1 -> 200  {'id': 1, 'tipo': 'alerta', 'descripcion': 'Escaneo de puertos', 'estado': 'resuelta', 'hora': '2026-11-14 05:05:19'}
+PATCH /incidencias/3 -> 200  {'id': 3, 'tipo': 'alerta', 'descripcion': 'Intento de acceso no autorizado', 'estado': 'en_proceso', 'hora': '2026-11-14 05:05:19'}
+filtros {'tipo': 'alerta', 'estado': 'abierta'} -> 200, 0 resultado(s): []
+filtros {'tipo': 'alerta', 'estado': 'resuelta'} -> 200, 1 resultado(s): [1]
+filtros {'tipo': 'alerta', 'estado': 'en_proceso'} -> 200, 1 resultado(s): [3]
+filtros {'estado': 'abierta'} -> 200, 1 resultado(s): [2]
+filtros {'tipo': 'incidente'} -> 200, 0 resultado(s): []
+
+=== Reemplazar (PUT) ===
+PUT /incidencias/2 -> 200  {'id': 2, 'tipo': 'incidente', 'descripcion': 'Servidor SSH comprometido', 'estado': 'abierta', 'hora': '2026-11-14 05:05:19'}
+
+=== Errores esperados (4xx) ===
+no existe: incidencia 999 no encontrada
+POST /incidencias -> 400  {'error': 'el cuerpo debe ser JSON válido'}
+POST /incidencias -> 400  {'error': 'faltan campos: descripcion'}
+POST /incidencias -> 400  {'error': 'estado inválido; valores válidos: abierta, en_proceso, resuelta'}
+PATCH /incidencias/1 -> 400  {'error': 'estado inválido; valores válidos: abierta, en_proceso, resuelta'}
+PUT /incidencias/1 -> 400  {'error': 'faltan campos: descripcion'}
+GET /incidencias/abc -> 400  {'error': 'id debe ser entero'}
+
+=== Eliminar (DELETE) ===
+DELETE /incidencias/3 -> 204  (sin cuerpo)
+DELETE /incidencias/3 -> 404  {'error': 'incidencia 3 no encontrada'}
+
+=== Auditoría del servidor ===
+contadores: {'peticiones_totales': 23, 'por_metodo': {'GET': 10, 'POST': 6, 'PUT': 2, 'PATCH': 3, 'DELETE': 2, 'HEAD': 0}, 'por_familia': {'2xx': 15, '4xx': 8, '5xx': 0}, 'incidencias_por_tipo': {'alerta': 2, 'vulnerabilidad': 1, 'incidente': 0}}
+logs: 24 registros; los últimos 3:
+   {'hora': '05:05:19', 'metodo': 'DELETE', 'ruta': '/incidencias/3', 'codigo': 204}
+   {'hora': '05:05:19', 'metodo': 'DELETE', 'ruta': '/incidencias/3', 'codigo': 404}
+   {'hora': '05:05:19', 'metodo': 'GET', 'ruta': '/contadores', 'codigo': 200}

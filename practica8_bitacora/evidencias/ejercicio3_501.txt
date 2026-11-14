@@ -1,0 +1,36 @@
+### Servidor SIN do_PUT (como estaba antes del ejercicio 4)
+
+$ curl -i -X PUT http://localhost:8001/incidencias/1
+HTTP/1.0 501 Unsupported method ('PUT')
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:05:33 GMT
+Connection: close
+Content-Type: text/html;charset=utf-8
+Content-Length: 356
+
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Error response</title>
+    </head>
+    <body>
+        <h1>Error response</h1>
+        <p>Error code: 501</p>
+        <p>Message: Unsupported method ('PUT').</p>
+        <p>Error code explanation: 501 - Server does not support this operation.</p>
+    </body>
+</html>
+
+$ curl http://localhost:8001/contadores
+{"peticiones_totales": 0, "por_metodo": {"GET": 0, "POST": 0, "PUT": 0, "PATCH": 0, "DELETE": 0, "HEAD": 0}, "por_familia": {"2xx": 0, "4xx": 0, "5xx": 0}, "incidencias_por_tipo": {"alerta": 0, "vulnerabilidad": 0, "incidente": 0}}
+
+$ curl http://localhost:8001/logs
+[{"hora": "05:05:33", "metodo": "GET", "ruta": "/contadores", "codigo": 200}]
+
+### Terminal del servidor
+Escuchando en http://localhost:8001  (archivo de datos: incidencias.json)
+[05:05:33] 127.0.0.1 code 501, message Unsupported method ('PUT')
+[05:05:33] 127.0.0.1 "PUT /incidencias/1 HTTP/1.1" 501 -
+[05:05:33] 127.0.0.1 "GET /contadores HTTP/1.1" 200 -
+[05:05:33] 127.0.0.1 "GET /logs HTTP/1.1" 200 -
