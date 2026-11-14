@@ -1,0 +1,19 @@
+
+=== 1. verify=certificado.pem (correcto): crear incidencia ===
+-> 201 {'id': 2, 'tipo': 'alerta', 'descripcion': 'Registro enviado por HTTPS', 'estado': 'abierta', 'hora': '2026-11-14 05:26:21'}
+
+=== 1. verify=certificado.pem (correcto): listar ===
+-> 200 [{'id': 1, 'tipo': 'vulnerabilidad', 'descripcion': 'SSH con contrasena debil', 'estado': 'resuelta', 'hora': '2026-11-14 05:26:21'}, {'id': 2, 'tipo': 'alerta', 'descripcion': 'Registro enviado por HTTPS', 'estado': 'abierta', 'hora': '2026-11-14 05:26:21'}]
+
+=== 2. verificacion por defecto (sin indicar el certificado) ===
+-> SSLError: no se pudo verificar la identidad del servidor
+   SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)'
+
+=== 3. verify=False (mala práctica, equivale a curl -k) ===
+/usr/local/lib/python3.12/dist-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(
+-> 200 [{'id': 1, 'tipo': 'vulnerabilidad', 'descripcion': 'SSH con contrasena debil', 'estado': 'resuelta', 'hora': '2026-11-14 05:26:21'}, {'id': 2, 'tipo': 'alerta', 'descripcion': 'Registro enviado por HTTPS', 'estado': 'abierta', 'hora': '2026-11-14 05:26:21'}]
+
+=== 4. http:// contra el puerto TLS ===
+-> ConnectionError: el servidor cerró la conexión o no responde
+   ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))

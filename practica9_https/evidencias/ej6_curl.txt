@@ -1,0 +1,69 @@
+
+### 1. Con --cacert (correcto: cifra y verifica)
+$ curl --cacert certificado.pem https://localhost:8443/incidencias
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:26:30 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 2
+
+[]
+[curl terminó con código 0]
+
+### 2. Con -k (funciona, pero apaga la verificación)
+$ curl -k https://localhost:8443/incidencias
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:26:30 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 2
+
+[]
+[curl terminó con código 0]
+
+### 3. HTTP plano contra el puerto TLS (falla)
+$ curl http://localhost:8443/incidencias
+curl: (56) Recv failure: Connection reset by peer
+
+[curl terminó con código 56]
+
+### 4. Sin --cacert ni -k (falla: certificado desconocido)
+$ curl https://localhost:8443/incidencias
+curl: (60) SSL certificate problem: self-signed certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+
+[curl terminó con código 60]
+
+### 5. El CRUD no cambió: POST sobre HTTPS
+$ curl --cacert certificado.pem -X POST https://localhost:8443/incidencias -H 'Content-Type: application/json' -d '{"tipo": "vulnerabilidad", "descripcion": "SSH con contrasena debil"}'
+HTTP/1.0 201 Created
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:26:30 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 130
+
+{"id": 1, "tipo": "vulnerabilidad", "descripcion": "SSH con contrasena debil", "estado": "abierta", "hora": "2026-11-14 05:26:30"}
+[curl terminó con código 0]
+
+### 6. El CRUD no cambió: PATCH sobre HTTPS
+$ curl --cacert certificado.pem -X PATCH https://localhost:8443/incidencias/1 -H 'Content-Type: application/json' -d '{"estado": "resuelta"}'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:26:30 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 131
+
+{"id": 1, "tipo": "vulnerabilidad", "descripcion": "SSH con contrasena debil", "estado": "resuelta", "hora": "2026-11-14 05:26:30"}
+[curl terminó con código 0]
+
+### 7. Detalle de la negociación TLS
+$ curl -v --cacert certificado.pem https://localhost:8443/ 2>&1 | grep -E 'SSL connection|subject:|issuer:|expire date|SSL certificate verify'
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+*  subject: CN=localhost
+*  expire date: Nov 14 05:26:07 2027 GMT
+*  issuer: CN=localhost
+*  SSL certificate verify ok.

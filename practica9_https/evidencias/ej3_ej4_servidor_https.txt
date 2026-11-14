@@ -1,0 +1,33 @@
+### Ejercicio 3: servidor_https.py corriendo (carpeta publicada: publico/)
+
+$ curl --cacert certificado.pem https://localhost:8443/
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.12.3
+Date: Sat, 14 Nov 2026 05:26:19 GMT
+Content-type: text/html
+Content-Length: 232
+Last-Modified: Sat, 14 Nov 2026 05:25:46 GMT
+
+<!doctype html>
+<html lang="es">
+  <h1>Servidor HTTPS de la Práctica 9</h1>
+
+$ curl --cacert certificado.pem -o /dev/null -w "%{http_code}
+" https://localhost:8443/llave.pem   (la llave NO se publica)
+404
+
+### Ejercicio 4 (equivalente en terminal de la advertencia del navegador)
+$ curl https://localhost:8443/    (sin confiar en el certificado)
+curl: (60) SSL certificate problem: self-signed certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+[curl terminó con código 60]
+### Version de la guia tal cual (SimpleHTTPRequestHandler sobre la carpeta actual)
+$ curl -sk https://localhost:8443/llave.pem | head -1      (solo se muestra la primera línea)
+[primera línea: encabezado PEM de una llave privada; se omite el texto literal para que ningún escáner de secretos lo marque]
+$ curl -sk -o /dev/null -w "%{http_code}
+" https://localhost:8443/llave.pem
+200

@@ -1,0 +1,60 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            79:70:43:4b:03:aa:22:2c:e2:f4:d0:1b:9f:1e:aa:ca:66:52:71:35
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN = localhost
+        Validity
+            Not Before: Nov 14 05:26:07 2026 GMT
+            Not After : Nov 14 05:26:07 2027 GMT
+        Subject: CN = localhost
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:c2:16:b5:27:8b:ee:17:c1:05:5a:b8:30:34:eb:
+                    0d:bd:92:91:d6:4c:19:6d:80:67:54:e6:a2:22:6d:
+                    68:12:5f:80:f1:32:21:23:09:f8:17:36:2d:1c:76:
+                    be:83:2d:03:ec:53:a9:13:17:ea:54:3a:1d:c6:99:
+                    8d:39:ea:ae:08:08:7b:65:00:70:a1:5c:96:14:f6:
+                    09:01:70:cf:76:73:a5:40:4e:65:39:a9:ea:ff:d7:
+                    2a:11:fd:3e:58:30:86:e6:8f:a3:82:5e:8c:a0:71:
+                    38:ac:d2:26:50:a2:e2:32:81:17:80:7d:ba:5b:02:
+                    8e:b3:ab:cb:7e:42:be:b8:d8:a6:5f:b4:0a:7e:2e:
+                    5f:95:08:68:e5:00:d8:35:9f:b6:f7:83:ad:1b:08:
+                    d6:2b:9b:18:49:ab:98:ff:67:21:d1:3c:08:75:76:
+                    1a:3b:b9:fa:03:4e:e4:76:cb:13:77:86:88:ba:e1:
+                    1d:55:43:27:32:12:12:2d:d7:8a:02:b8:80:85:33:
+                    4a:bf:b7:09:7e:81:04:12:b9:1d:f4:8d:3a:37:0d:
+                    8c:24:cc:2a:a0:96:77:d0:56:a4:39:63:42:82:ad:
+                    0a:cf:41:3d:15:57:96:8c:fd:77:1c:ba:ba:50:41:
+                    aa:1a:ca:d9:68:ad:b3:d1:9b:1a:b2:2a:35:78:5f:
+                    1a:87
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                CB:31:AE:C0:E1:4D:A4:20:98:6C:49:37:F1:29:F6:C9:15:1C:E4:FB
+            X509v3 Authority Key Identifier: 
+                CB:31:AE:C0:E1:4D:A4:20:98:6C:49:37:F1:29:F6:C9:15:1C:E4:FB
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+            X509v3 Subject Alternative Name: 
+                DNS:localhost, IP Address:127.0.0.1
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        86:cf:4c:44:06:0f:f3:48:e7:49:5b:20:0b:81:73:ba:4c:57:
+        3d:c3:3a:c1:a8:d1:8c:fe:ef:d9:57:21:30:f0:d6:d7:8a:74:
+        f3:69:55:65:63:ec:bd:dc:c7:00:2b:7a:31:48:10:fd:3a:40:
+        88:40:b0:e1:b1:12:80:a5:a1:1c:2d:09:ca:f2:e4:31:e9:07:
+        7a:20:6b:ef:05:27:00:3f:09:6f:2e:1d:c6:d3:23:e7:e2:3b:
+        4a:13:1d:fc:f3:c7:4e:d1:71:b3:70:a4:26:df:86:66:14:eb:
+        f9:0d:c7:92:ab:e2:0c:19:8b:74:bf:fb:08:0f:bb:2a:9f:cc:
+        47:7d:98:c5:f7:c0:e9:33:80:39:e2:e1:75:bd:a5:18:5d:54:
+        6c:f8:43:8a:d6:77:59:60:85:63:6f:81:48:2f:60:6e:9f:dc:
+        68:90:c9:51:db:52:a9:28:82:20:43:ff:2f:b7:cd:84:7b:12:
+        03:82:ff:e0:fc:67:0f:4a:cc:9b:ac:77:0c:22:c9:49:7c:73:
+        52:ff:f0:90:a0:f9:f2:6e:5e:05:93:43:33:24:33:e0:fb:a4:
+        52:b0:05:34:8e:3b:4e:65:0d:f0:13:5b:0c:c6:ac:00:d1:46:
+        5b:54:a0:94:60:ac:d4:9c:d0:4e:8d:c8:bb:a4:5b:81:81:1d:
+        f8:e7:a8:b7

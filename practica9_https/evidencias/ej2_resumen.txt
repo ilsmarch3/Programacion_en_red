@@ -1,0 +1,8 @@
+Signature Algorithm: sha256WithRSAEncryption
+Issuer: CN = localhost
+Not Before: Nov 14 05:26:07 2026 GMT
+Not After : Nov 14 05:26:07 2027 GMT
+Subject: CN = localhost
+Public-Key: (2048 bit)
+X509v3 Subject Alternative Name: 
+DNS:localhost, IP Address:127.0.0.1
